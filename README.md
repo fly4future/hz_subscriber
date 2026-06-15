@@ -1,4 +1,4 @@
-<!--
+ <!--
 MARKDOWN IMAGES & BADGES
 * https://www.markdownguide.org/basic-syntax/#reference-style-links
 * https://github.com/Ileriayo/markdown-badges
@@ -21,9 +21,11 @@ EMOJIS
 
 </div>
 
+## :pushpin:About The Project
+
 The main goal is to measure topic frequency with much lower overhead by loading the frequency subscriber into the same component container as the publisher, so both can use intra-process communication instead of an external CLI subscriber process.
 
-## Motivation
+## :checkered_flag:Motivation
 
 The standard `ros2 topic hz` command runs as a separate ROS 2 process, not as a component inside the same container as the publisher. Because of that, it does not benefit from the same-process composition model used by ROS 2 components.
 
@@ -32,7 +34,7 @@ When working with high-bandwidth image topics, this extra process and transport 
 > [!NOTE]
 > This package is meant for composable nodes or components, not as a general replacement for every `ros2 topic hz` use case.
 
-## What this package does
+## :balloon:What this package does
 
 This package provides a lightweight C++ subscriber component that:
 
@@ -47,11 +49,11 @@ average rate: 59.978
 
 The component is intended to be loaded into the same `rclcpp_components` container as the composable publisher, with `use_intra_process_comms:=true` enabled on both components.
 
-## Requirements
+## :page_with_curl:Requirements
 
 Both the publisher component and `hz_dummy_subscriber` must be available in the current ROS 2 environment before loading them into a container. In practice, that means their workspaces must be built and sourced in the current shell, whether the system is running natively or inside Docker.
 
-## Running in the same process
+## :running:Running in the same process
 
 ### 1. Start a component container
 
