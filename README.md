@@ -27,7 +27,7 @@ The main goal is to measure topic frequency with much lower overhead by loading 
 
 ## :checkered_flag:Motivation
 
-The standard `ros2 topic hz` command runs as a separate ROS 2 process, not as a component inside the same container as the publisher. Because of that, it does not benefit from the same-process composition model used by ROS 2 components.
+The standard `ros2 topic hz` command runs as a separate ROS 2 process, not as a component inside the same container as the publisher. As a result, it does not benefit from the same-process composition model used by ROS 2 components.
 
 When working with high-bandwidth image topics, this extra process and transport path can noticeably increase CPU and memory usage, while node composition is specifically designed to reduce that overhead by colocating components in one process.
 
@@ -73,11 +73,11 @@ ros2 component load /image_container your_image_pkg your_namespace::YourImageNod
 ### 3. Load the frequency subscriber component
 
 ```bash
-ros2 component load /image_container my_hz_tools my_hz_tools::HzDummySubscriber \
+ros2 component load /image_container hz_subscriber hz_subscriber::HzDummySubscriber \
   -p topic:=/image_raw \
   -p report_period_sec:=1.0 \
   -e use_intra_process_comms:=true
 ```
 
 > [!IMPORTANT]
-> To get intra-process behavior, both components must be loaded into the same container and both must enable `use_intra_process_comms`.
+> To get intra-process behavior, both components must be loaded into the same container, and both must enable `use_intra_process_comms`.
